@@ -2,14 +2,36 @@
 <html lang="ro" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Register</title>
+    <title>Authenticate</title>
 </head>
 <body>
+
+<h1>Login to account</h1>
+
+<!-- login form -->
+<form th:action="@{/login}" method="POST">
+    <div>
+        <label for="usernamelogin">Username:</label>
+        <input type="text" id="usernamelogin" name="usernamelogin" required>
+    </div>
+    <br>
+    <div>
+        <label for="passwordlogin">Password:</label>
+        <input type="passwordlogin" id="passwordlogin" name="passwordlogin" required>
+    </div>
+    <br>
+    <button type="submit">Login</button>
+</form>
+
+<!-- error of register -->
+<div th:if="${loginError}" style="color: red; font-weight: bold; margin-bottom: 15px;">
+    <p th:text="${loginError}"></p>
+</div>
 
 <h1>Register your account</h1>
 
 <!-- register form -->
-<form th:action="@{/}" method="POST">
+<form th:action="@{/register}" method="POST">
     <div>
         <label for="username">Username:</label>
         <input type="text" id="username" name="username" required>
@@ -20,7 +42,7 @@
         <input type="password" id="password" name="password" required>
     </div>
     <br>
-    <button type="submit">Save</button>
+    <button type="submit">Register</button>
 </form>
 
 <!-- error of register -->
