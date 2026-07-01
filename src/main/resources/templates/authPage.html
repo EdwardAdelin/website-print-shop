@@ -8,6 +8,7 @@
 
 <h1>Register your account</h1>
 
+<!-- register form -->
 <form th:action="@{/}" method="POST">
     <div>
         <label for="username">Username:</label>
@@ -21,6 +22,15 @@
     <br>
     <button type="submit">Save</button>
 </form>
+
+<!-- error of register -->
+<div th:if="${error}" style="color: red; font-weight: bold; margin-bottom: 15px;">
+    <p th:text="${error}"></p>
+</div>
+<!-- confirmation of register -->
+<div th:if="${succes}" style="color: green; font-weight: bold; margin-bottom: 15px;">
+    <p th:text="${succes}"></p>
+</div>
 
 </body>
 </html>
